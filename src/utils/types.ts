@@ -81,6 +81,7 @@ export interface PreferenceContent extends ThemeBuilderPreferenceContent {
 	minContrast_light: number;
 	noThemeColour: boolean;
 	overwriteAccentColour: boolean;
+	useFallbackForAdjustedColours: boolean;
 	// state
 	lastSave: number;
 	version: number[];

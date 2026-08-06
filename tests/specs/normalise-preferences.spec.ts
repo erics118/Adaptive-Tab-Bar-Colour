@@ -71,6 +71,7 @@ const expectedPrefs: Record<string, unknown> = {
 	minContrast_light: 90,
 	noThemeColour: true,
 	overwriteAccentColour: false,
+	useFallbackForAdjustedColours: true,
 	popup: 10,
 	popupBorder: 50,
 	ruleList: {

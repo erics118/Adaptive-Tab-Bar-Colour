@@ -124,6 +124,7 @@ export const defaultPreferenceContent = Object.freeze({
 	minContrast_light: 90,
 	noThemeColour: true,
 	overwriteAccentColour: false,
+	useFallbackForAdjustedColours: true,
 	// state
 	lastSave: 0,
 	version,

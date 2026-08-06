@@ -59,6 +59,20 @@ export default function AdvancedTab({ pref, ready }: AdvancedTabProps) {
 				<section className={styles.cardSection}>
 					<label className={styles.switchWrapper}>
 						<Switch
+							active={pref.useFallbackForAdjustedColours}
+							onChange={(value) =>
+								(pref.useFallbackForAdjustedColours = value)
+							}
+						/>
+						<div>
+							<h3>{i18n.t("useFallbackForAdjustedColours")}</h3>
+							<p>{i18n.t("useFallbackForAdjustedColoursTooltip")}</p>
+						</div>
+					</label>
+				</section>
+				<section className={styles.cardSection}>
+					<label className={styles.switchWrapper}>
+						<Switch
 							active={pref.noThemeColour}
 							onChange={(value) => (pref.noThemeColour = value)}
 						/>

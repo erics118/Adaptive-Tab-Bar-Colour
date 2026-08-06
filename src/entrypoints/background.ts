@@ -24,6 +24,21 @@ import preference from "@/utils/preference";
 /** Preference instance. */
 const pref = new preference();
 
+// RGB distance at which a contrast correction is visually substantial. This
+// catches washed-out neutral results on bright pages without discarding small,
+// useful corrections to a page's own colour.
+const fallbackCorrectionDistance = 80;
+
+function isLargeCorrection(original: colour, adjusted: colour): boolean {
+	return (
+		Math.hypot(
+			original.r - adjusted.r,
+			original.g - adjusted.g,
+			original.b - adjusted.b,
+		) >= fallbackCorrectionDistance
+	);
+}
+
 /** Page colour of Firefox internal page. */
 const browserColour: Record<BrowserColour, colour> = Object.freeze({
 	get ADDON() {
@@ -508,12 +523,27 @@ function setFrameColour(
 	meta: MetaQueryResult,
 ): ApplyThemeResult {
 	const windowId = tab.windowId;
-	const { colour, scheme, corrected } = meta.colour.contrastCorrection(
+	let { colour, scheme, corrected } = meta.colour.contrastCorrection(
 		cache.scheme,
 		!pref.compatibilityMode && pref.allowDarkLight,
 		pref.minContrast_light,
 		pref.minContrast_dark,
 	);
+	if (
+		corrected &&
+		pref.useFallbackForAdjustedColours &&
+		isLargeCorrection(meta.colour, colour)
+	) {
+		// A generated contrast correction can turn muddy on near-neutral page
+		// colours. Prefer the user's fallback colour whenever correction would
+		// otherwise be necessary, while still deriving the suitable UI scheme.
+		({ colour, scheme } = browserColour.FALLBACK.contrastCorrection(
+			cache.scheme,
+			!pref.compatibilityMode && pref.allowDarkLight,
+			pref.minContrast_light,
+			pref.minContrast_dark,
+		));
+	}
 	pref.compatibilityMode
 		? setTabThemeColour(tab, colour)
 		: applyTheme(windowId, colour, scheme);

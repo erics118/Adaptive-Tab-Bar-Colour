@@ -30,6 +30,9 @@ extensionDescription: "Changes the color of Firefox theme to match the websiteâ€
 extensionName: "Adaptive Tab Bar Color"
 fallbackColourDark: "Fallback color: dark"
 fallbackColourLight: "Fallback color: light"
+useFallbackForAdjustedColours: "Use fallback color for large adjustments"
+useFallbackForAdjustedColoursTooltip: >-
+    Use the matching fallback color only when a contrast correction would substantially change the page color.
 homepageColourDark: "Home page color: dark"
 homepageColourLight: "Home page color: light"
 ifVerticalTabsAreEnabled: >-
