@@ -83,6 +83,7 @@ export interface AdvancedPreferenceContent {
 	noThemeColour: boolean;
 	nova: boolean;
 	overwriteAccentColour: boolean;
+	useFallbackForAdjustedColours: boolean;
 }
 
 export interface PreferenceContent
@@ -90,6 +91,7 @@ export interface PreferenceContent
 		ThemeBuilderPreferenceContent,
 		RuleListPreferenceContent,
 		AdvancedPreferenceContent {
+	// state
 	lastSave: number;
 	version: number[];
 	[key: string]: PreferenceContent[keyof PreferenceContent];

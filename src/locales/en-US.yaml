@@ -96,6 +96,10 @@ toolbar: Toolbar
 urlBar: URL bar
 urlDomainOrRegex: URL/regex/wildcard/domain
 use: Use
+useFallbackForAdjustedColours: Use fallback color for large adjustments
+useFallbackForAdjustedColoursTooltip: >-
+    Use the matching fallback color only when a contrast correction would
+    substantially change the page color.
 useIgnoreThemeColour: use/ignore theme color
 usingColourForHomePage: Using color for home page
 usingColourForJSONViewer: Using color for JSON viewer

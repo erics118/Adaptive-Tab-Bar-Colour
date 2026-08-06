@@ -145,6 +145,7 @@ export default class Preference {
 			case "noThemeColour":
 			case "nova":
 			case "overwriteAccentColour":
+			case "useFallbackForAdjustedColours":
 				this.#content[key] =
 					typeof value === "boolean" ? value : defaultContent[key];
 				break;
@@ -663,6 +664,20 @@ export default class Preference {
 	set allowDarkLight(value: boolean) {
 		this.#set("allowDarkLight", value);
 		this.#save({ allowDarkLight: this.#content.allowDarkLight });
+	}
+
+	/** Gets whether corrected colours should use the fallback colour. */
+	get useFallbackForAdjustedColours(): boolean {
+		return this.#content.useFallbackForAdjustedColours;
+	}
+
+	/** Sets whether corrected colours should use the fallback colour. */
+	set useFallbackForAdjustedColours(value: boolean) {
+		this.#set("useFallbackForAdjustedColours", value);
+		this.#save({
+			useFallbackForAdjustedColours:
+				this.#content.useFallbackForAdjustedColours,
+		});
 	}
 
 	/** Gets whether compatibility mode is enabled. */
